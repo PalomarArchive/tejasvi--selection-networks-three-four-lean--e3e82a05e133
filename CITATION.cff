@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite the paper."
+title: "Exact sizes of networks that select the three or four largest of n elements, in Lean"
+authors:
+  - family-names: Tomar
+    given-names: Tejasvi Singh
+    orcid: "https://orcid.org/0000-0003-4668-3639"
+license: Apache-2.0
+repository-code: "https://github.com/tejasvi/selection-networks-three-four-lean"
+preferred-citation:
+  type: article
+  title: "Exact sizes of networks that select the three or four largest of n elements"
+  authors:
+    - family-names: Tomar
+      given-names: Tejasvi Singh
+      orcid: "https://orcid.org/0000-0003-4668-3639"
+  doi: 10.5281/zenodo.23783463
+  year: 2026
+  publisher:
+    name: Zenodo

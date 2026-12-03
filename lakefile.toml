@@ -1,0 +1,16 @@
+name = "LTP"
+version = "0.1.0"
+defaultTargets = ["LTP"]
+
+[[lean_lib]]
+name = "LTP"
+globs = ["LTP.+"]
+
+# The statements compared by `lake comparator` (see `comparator.json`).
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

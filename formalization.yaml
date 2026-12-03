@@ -1,0 +1,292 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exact sizes of networks that select the three or four largest of n elements"
+  description: >-
+    A Lean 4 proof, using only Lean's core library, of lower bounds and exact values for
+    Û_t(n), the least number of comparators in a standard comparator network that moves the t
+    largest of n inputs to the top t lines. For t = 2^k with k ≥ 2, Û_t(n) ≥ (k + 1)(n − t) +
+    k − 1 for every n ≥ t + 1, and with 2k − 5 in place of k − 1 when k ≥ 4 (Theorems A and B
+    of the formalized paper, which improve Alekseev's bound (n − t)⌈lg(t + 1)⌉ at powers of
+    two); for 2^k ≤ t < 2^(k+1) with k ≥ 1 and every n ≥ t + 1, Û_t(n) ≥ (n − t)(k + 1) + t − 2^k +
+    k − 1, and with 2k − 5 in place of k − 1 when k ≥ 4 (the second bound of Corollary D,
+    which adds max(0, k − 4)); Û_t(n) ≥ (n − t)⌈lg(t + 1)⌉ + J for every n ≥ t + 1 whenever
+    3 · 2^J ≤ 2t (Remark 5.8); and Û_t(n) ≥ Û_t(n − 1) + 2 for t ≥ 2 and
+    n ≥ t + 1 (Lemma 1.4). Exact values: Û_3(n) = 2n − 5 + ⌊lg(n − 3)⌋ for 4 ≤ n ≤ 10 (part of
+    Theorem 1.1) and Û_4(n) = 3n − 10 for n = 6, 7 (part of Theorem 1.3), with the upper
+    bound of Theorem 1.1 for 4 ≤ n ≤ 18 and of Theorem 1.3 for 6 ≤ n ≤ 12. The proofs use only Lean's
+    three standard axioms; the lower bounds for the small cases come from certificates of
+    exhaustive searches, and Lean's kernel checks the certificates.
+  authors:
+    - "Tejasvi Singh Tomar"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tejasvi Singh Tomar"
+
+classification:
+  arxiv: [cs.DS, cs.DM, math.CO]
+  msc2020: [68P10, 68Q06, 68V20]
+
+sources:
+  - title: "Exact sizes of networks that select the three or four largest of n elements"
+    authors:
+      - "Tejasvi Singh Tomar"
+    id: "doi:10.5281/zenodo.23801189"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.23801189"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      The paper and this formalization have the same author. The DOI is that of version 2 of
+      the paper, whose numbering is used here; the concept DOI of all versions is
+      10.5281/zenodo.23783463. The paper is a preprint and has not been peer reviewed. Its
+      Section 10 and Table 4 describe the Lean proofs; this repository contains the results
+      that Table 4 lists as proved by the kernel alone.
+  - title: "Sorting algorithms with minimum memory"
+    authors:
+      - "V. E. Alekseev"
+    type: paper
+    location: "Kibernetika 5 (1969), no. 5, 99–103; English translation: Cybernetics 5 (1969), 642–648"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Proves Û_t(n) ≥ (n − t)⌈lg(t + 1)⌉, which Theorems A and B improve at powers of two.
+  - title: "Bounds on selection networks"
+    authors:
+      - "Andrew C. Yao"
+    type: paper
+    location: "SIAM J. Comput. 9 (1980), no. 3, 566–582"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Bounds for selection networks, among them 2n − 6 + ⌈lg⌈n/3⌉⌉ ≤ Û_3(n) ≤ 2n − 5 +
+      ⌊lg(n − 3)⌋ (as the paper cites them, from Yao's thesis and this paper); the networks of
+      the upper bound for t = 3 are Yao's.
+  - title: "The Art of Computer Programming, vol. 3: Sorting and Searching, 2nd ed."
+    authors:
+      - "Donald E. Knuth"
+    type: book
+    location: "Addison-Wesley, Reading, MA, 1998, Section 5.3.4"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Defines Û_t(n).
+  - title: "Errata for The Art of Computer Programming, vol. 3, second edition"
+    authors:
+      - "Donald E. Knuth"
+    type: web page
+    location: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html, entries of 12 September 2003"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Replaces exercise 5.3.4–20 and its answer; the new exercise asks to prove
+      Û_4(n) ≤ 3n − 10 for n ≥ 6 (as the formalized paper cites it, its reference [7]).
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.23822160"
+    relationship: other
+    note: >-
+      Version 3 of the Lean record of the paper, with the same Lean sources as version 2
+      (10.5281/zenodo.23801200), the version cited by the paper. This repository contains the
+      modules imported by the record's kernel-checked selection results, ported to Lean's module system,
+      with two new modules that take the kernel-checked lower bounds out of the modules with
+      compiled checks, and with the kernel checks of the two largest kernel-checked certificates cut into
+      theorems of at most two states each (README, Provenance). The record's results with compiled checks (native_decide) and its
+      merging-network results are not part of this repository.
+
+status:
+  scope: >-
+    Formalized and compared: Lemma 1.4 (LTP.Select.step, LTP.Select.lower_step); Theorem 1.1
+    for 4 ≤ n ≤ 10 (U3_le10) and its upper bound for 4 ≤ n ≤ 18 (U3_upper_exists); Theorem 1.3
+    for n = 6, 7 (U4_le7) and its upper bound for 6 ≤ n ≤ 12 (U4_upper_exists); Theorem A
+    (select_lower_pow2) with its cases t = 4 (U4_lower_3n_sub_11, the bound of Corollary 5.7)
+    and t = 8 (U8_lower_4n_sub_30); Theorem B (select_lower_pow2_band) with its case t = 64
+    (U64_lower_7n_sub_441); the second bound of Corollary D (select_lower_general,
+    select_lower_general_band); Remark 5.8 (select_lower_classes) and its case J = 1
+    (select_lower_alek_succ). Not in this repository: the parts of Theorems 1.1 and 1.3, and
+    Theorem 1.2, for which the Lean record checks the lower bounds with native_decide (Û_3(11) and
+    Û_4(n) for n = 8, 9, 10). Not formalized, among others (Table 4 of the paper): Theorem C,
+    Remark 5.4, Proposition 5.5, the first bound of Corollary D, Lemma 5.6, and the lower
+    bound 3n − 10 of Theorem 1.3 for n = 11, 12. The sorry counts below count the project's proofs; Challenge.lean states the fifteen
+    compared theorems with sorry by design.
+  # 0 outside Challenge.lean, whose fifteen statements have sorry proofs by design
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: "LTP.Select.step"
+      file: "LTP/Select/Step.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "LTP.Select.lower_step"
+      file: "LTP/Select/Step.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "LTP.Select.U3_le10"
+      file: "LTP/Select/U3Kernel.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "LTP.Select.U3_upper_exists"
+      file: "LTP/Select/U3Kernel.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "LTP.Select.U4_le7"
+      file: "LTP/Select/Top4/U4Kernel.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "LTP.Select.U4_upper_exists"
+      file: "LTP/Select/Top4/U4Kernel.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "LTP.Select.select_lower_pow2"
+      file: "LTP/Select/Alek2.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "LTP.Select.U4_lower_3n_sub_11"
+      file: "LTP/Select/Alek.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "LTP.Select.U8_lower_4n_sub_30"
+      file: "LTP/Select/Alek2.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "LTP.Select.select_lower_pow2_band"
+      file: "LTP/Select/Alek5.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "LTP.Select.U64_lower_7n_sub_441"
+      file: "LTP/Select/Alek5.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "LTP.Select.select_lower_general"
+      file: "LTP/Select/MaxStep.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "LTP.Select.select_lower_general_band"
+      file: "LTP/Select/Alek5.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "LTP.Select.select_lower_classes"
+      file: "LTP/Select/Alek2.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "LTP.Select.select_lower_alek_succ"
+      file: "LTP/Select/Alek.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Generative AI tools (publicly available models) were used to write this Lean
+        formalization.
+
+fidelity:
+  divergences: >-
+    Networks are lists of standard comparators (lo, hi) with lo < hi < n, applied, in order, to
+    vectors of natural numbers (ℕ → ℕ; only the lines below n matter). Selects t n N says that,
+    on every input, every value on the lines n − t, …, n − 1 is at least every value on the
+    lines 0, …, n − t − 1; that is, N is a (t, n)-selector in the paper's sense (with ties, some t largest
+    values end on the top lines). MinSelect t n s says that s is the least length of such a
+    network, that is, Û_t(n) = s. A lower bound b on Û_t(n) is stated for every network: a
+    network that selects the t largest of n inputs has at least b comparators. Exponents,
+    logarithms and subtraction are those of the natural numbers (Nat.log2 m = ⌊lg m⌋ for m ≥ 1, truncated
+    subtraction, which does not matter under the hypotheses); ⌈lg(t + 1)⌉ and ⌊lg t⌋ appear as a
+    variable k with t + 1 ≤ 2^k < 2(t + 1) and with 2^k ≤ t < 2^(k+1), respectively. Lemma 1.4 is stated as a
+    network-level step (step) and as a transfer of lower bounds (lower_step). The second bound
+    of Corollary D is stated in two theorems, with k − 1 for k ≥ 1 and with 2k − 5 = k − 1 +
+    max(0, k − 4) for k ≥ 4. Remark 5.8 is stated with a parameter J such that 3 · 2^J ≤ 2t,
+    and for t ≥ 2 the largest value of J is ⌊lg(2t/3)⌋.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The proofs are checked by Lean's kernel. The only sorry terms are the proofs of the
+    fifteen theorems in Challenge.lean, and no Lean file of the repository declares an axiom
+    or uses native_decide or implemented_by outside comments; Axioms.lean reports propext,
+    Classical.choice and Quot.sound for each of the fifteen theorems. On 16 CPUs, lake
+    comparator with comparator.json accepted the solution (nanoda and Lean's kernel;
+    7 min 42 s), and with con-ron (16 workers) as its external kernel it accepted the solution too
+    (7 min 10 s). Three negative controls were rejected (README, Negative
+    controls).
+
+alignment:
+  statements:
+    - source: "Lemma 1.4 (step lemma), in the network form that its proof gives, t ≥ 2, n ≥ t + 1: every (t, n)-selector yields a (t, n − 1)-selector with at least two fewer comparators"
+      lean: "LTP.Select.step"
+      module: "LTP.Select.Step"
+      status: proved
+    - source: "Lemma 1.4, Û_t(n) ≥ Û_t(n − 1) + 2 for t ≥ 2, n ≥ t + 1, as a transfer of lower bounds"
+      lean: "LTP.Select.lower_step"
+      module: "LTP.Select.Step"
+      status: proved
+    - source: "Theorem 1.1 for 4 ≤ n ≤ 10: Û_3(n) = 2n − 5 + ⌊lg(n − 3)⌋"
+      lean: "LTP.Select.U3_le10"
+      module: "LTP.Select.U3Kernel"
+      status: proved
+    - source: "Theorem 1.1, the upper bound Û_3(n) ≤ 2n − 5 + ⌊lg(n − 3)⌋ for 4 ≤ n ≤ 18"
+      lean: "LTP.Select.U3_upper_exists"
+      module: "LTP.Select.U3Kernel"
+      status: proved
+    - source: "Theorem 1.3 for n = 6, 7: Û_4(n) = 3n − 10"
+      lean: "LTP.Select.U4_le7"
+      module: "LTP.Select.Top4.U4Kernel"
+      status: proved
+    - source: "Theorem 1.3, the upper bound Û_4(n) ≤ 3n − 10 for 6 ≤ n ≤ 12"
+      lean: "LTP.Select.U4_upper_exists"
+      module: "LTP.Select.Top4.U4Kernel"
+      status: proved
+    - source: "Theorem A, t = 2^k with k ≥ 2, n ≥ t + 1"
+      lean: "LTP.Select.select_lower_pow2"
+      module: "LTP.Select.Alek2"
+      status: proved
+    - source: "Theorem A for t = 4, the bound of Corollary 5.7: Û_4(n) ≥ 3n − 11 for n ≥ 5"
+      lean: "LTP.Select.U4_lower_3n_sub_11"
+      module: "LTP.Select.Alek"
+      status: proved
+    - source: "Theorem A for t = 8: Û_8(n) ≥ 4n − 30 for n ≥ 9"
+      lean: "LTP.Select.U8_lower_4n_sub_30"
+      module: "LTP.Select.Alek2"
+      status: proved
+    - source: "Theorem B, t = 2^k with k ≥ 4, n ≥ t + 1"
+      lean: "LTP.Select.select_lower_pow2_band"
+      module: "LTP.Select.Alek5"
+      status: proved
+    - source: "Theorem B for t = 64: Û_64(n) ≥ 7n − 441 for n ≥ 65"
+      lean: "LTP.Select.U64_lower_7n_sub_441"
+      module: "LTP.Select.Alek5"
+      status: proved
+    - source: "Corollary D, the second bound without the term max(0, k − 4), for k = ⌊lg t⌋ ≥ 1 and n ≥ t + 1 (the second bound itself for k ≤ 4)"
+      lean: "LTP.Select.select_lower_general"
+      module: "LTP.Select.MaxStep"
+      status: proved
+    - source: "Corollary D, the second bound, for k = ⌊lg t⌋ ≥ 4 and n ≥ t + 1 (with max(0, k − 4) = k − 4)"
+      lean: "LTP.Select.select_lower_general_band"
+      module: "LTP.Select.Alek5"
+      status: proved
+    - source: "Remark 5.8: Û_t(n) ≥ (n − t)⌈lg(t + 1)⌉ + J for n ≥ t + 1 and 3 · 2^J ≤ 2t"
+      lean: "LTP.Select.select_lower_classes"
+      module: "LTP.Select.Alek2"
+      status: proved
+    - source: "Remark 5.8 with J = 1: Û_t(n) ≥ (n − t)⌈lg(t + 1)⌉ + 1 for t ≥ 3, n ≥ t + 1"
+      lean: "LTP.Select.select_lower_alek_succ"
+      module: "LTP.Select.Alek"
+      status: proved

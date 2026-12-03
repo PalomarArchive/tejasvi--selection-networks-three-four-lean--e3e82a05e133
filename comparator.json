@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LTP.Select.step",
+    "LTP.Select.lower_step",
+    "LTP.Select.U3_le10",
+    "LTP.Select.U3_upper_exists",
+    "LTP.Select.U4_le7",
+    "LTP.Select.U4_upper_exists",
+    "LTP.Select.select_lower_pow2",
+    "LTP.Select.U4_lower_3n_sub_11",
+    "LTP.Select.U8_lower_4n_sub_30",
+    "LTP.Select.select_lower_pow2_band",
+    "LTP.Select.U64_lower_7n_sub_441",
+    "LTP.Select.select_lower_general",
+    "LTP.Select.select_lower_general_band",
+    "LTP.Select.select_lower_classes",
+    "LTP.Select.select_lower_alek_succ"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
